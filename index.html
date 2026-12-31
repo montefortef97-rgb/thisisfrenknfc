@@ -117,6 +117,53 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 .hero:before{transform:scaleX(-1);background-image:linear-gradient(90deg,rgba(17,17,16,.02) 0%,rgba(17,17,16,.12) 34%,rgba(17,17,16,.68) 100%),linear-gradient(0deg,#111110 0%,rgba(17,17,16,.18) 30%,transparent 100%),var(--hero-photo);background-position:center,center,center 35%}
 .hero .wordmark{max-width:76%;font-size:clamp(2rem,8.5vw,4.3rem)}
 .hero .artist,.hero .kicker{max-width:76%}
+
+/* Flash e prova sulla pelle — aggiunte indipendenti dalla scheda punti. */
+.experience-tile{background:linear-gradient(145deg,#29251e,#191918);border-color:#5a4930}
+.feature-section .content{padding-top:12px}
+.flash-offer{padding:22px;border:1px solid #70582e;border-radius:20px;background:radial-gradient(ellipse at 100% 0%,#43331d,transparent 70%),#1c1b18;margin-bottom:16px}
+.flash-offer .kicker{color:var(--gold)}
+.flash-offer h2{font:700 clamp(2.1rem,9vw,3.8rem)/1.04 Oswald,Impact,sans-serif;margin:12px 0;letter-spacing:-.03em}
+.flash-offer h2 span{color:var(--gold);display:block}
+.flash-offer p{color:#ddd5c5;margin:0 0 14px}
+.flash-offer summary{cursor:pointer;list-style:none;padding:0;display:flex;align-items:center;gap:12px;justify-content:space-between}
+.flash-offer summary::-webkit-details-marker{display:none}
+.flash-offer summary:focus-visible{outline:2px solid var(--gold2);outline-offset:4px}
+.flash-offer summary .flash-arrow{font-size:1.6rem;color:var(--gold);flex-shrink:0}
+.flash-offer[open] summary .flash-arrow{transform:rotate(45deg)}
+.flash-offer .offer-inner{padding-top:16px;border-top:1px solid #625035;margin-top:8px}
+.flash-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:12px 0}
+.flash-card{border:1px solid var(--stroke);border-radius:14px;overflow:hidden;background:var(--panel);min-width:0}
+.flash-card img{width:100%;aspect-ratio:3/4;object-fit:contain;display:block;background:#f8f6f0}
+.flash-card .flash-body{padding:10px}
+.flash-card strong{display:block;overflow-wrap:anywhere}
+.flash-card small{display:block;color:var(--muted);margin:4px 0}
+.flash-card .cta{font-size:.83rem;padding:8px;min-height:44px;margin-top:8px}
+.flash-card .flash-state{color:var(--gold)}
+.consent-card{border:1px solid var(--stroke);border-radius:16px;background:var(--panel);padding:17px;margin:12px 0}.consent-card h2{margin:0 0 7px;font:600 1.28rem Oswald,system-ui,sans-serif}.consent-card p{color:var(--muted);font-size:.92rem;margin:0 0 13px}.crop-stage{position:relative;background:#fff;margin:12px auto;max-width:100%;width:fit-content}.crop-stage img{display:block;max-width:100%;max-height:58vh;object-fit:contain;touch-action:none;user-select:none;-webkit-user-drag:none;cursor:crosshair}.crop-box{position:absolute;border:2px solid #d5a74f;box-shadow:0 0 0 2000px #0005;pointer-events:none}.crop-stage{overflow:hidden}.crop-controls{display:flex;gap:8px;flex-wrap:wrap}.crop-controls>*{flex:1;min-width:120px}.flash-card img:hover{filter:brightness(.97)}
+.try-card{border:1px solid var(--stroke);border-radius:18px;background:var(--panel);padding:16px;margin-bottom:12px}
+.try-card h2{font-family:Oswald,Impact,sans-serif;margin:0 0 12px;font-size:1.35rem}
+.try-files{display:grid;gap:10px}
+.try-files label{display:grid;gap:7px;min-width:0;font-size:.86rem;color:var(--gold2);font-weight:600}
+.try-files input{font-size:.85rem;padding:8px}
+.try-files input::file-selector-button{border:0;background:#e9d5a5;color:#20190f;border-radius:8px;padding:8px;margin-right:8px;font-weight:600}
+.try-stage{overflow:hidden;background:#10100f;border:1px solid #50483a;border-radius:15px;display:grid;place-items:center;min-height:220px;margin:12px 0}
+.try-stage .try-empty{text-align:center;padding:35px 20px;color:var(--muted)}
+.try-empty .icon{color:var(--gold);width:38px;height:38px}
+.try-stage canvas{display:block;max-width:100%;max-height:62vh;width:auto;height:auto;touch-action:none;cursor:grab}
+.try-stage canvas:active{cursor:grabbing}
+.try-controls{display:grid;gap:12px}
+.try-controls label{display:grid;gap:4px;color:#e5dfd4;font-size:.85rem}
+.try-controls .range-title{display:flex;justify-content:space-between;gap:8px}
+.try-controls output{color:var(--gold);font-variant-numeric:tabular-nums}
+.try-controls input[type=range]{width:100%;min-height:25px;padding:0;border:0;background:transparent;accent-color:var(--gold)}
+.try-toggle{display:flex;gap:8px;align-items:center;color:#ddd5c5;font-size:.85rem;margin:14px 0}
+.try-toggle input{width:20px;min-height:20px;accent-color:var(--gold)}
+.try-actions{display:grid;gap:8px;margin-top:12px}
+.try-actions .cta{margin:0}
+.try-secondary{background:transparent;color:var(--gold2);border:1px solid #60533c}
+#tryStatus{margin:9px 0;color:var(--gold2);font-size:.85rem;min-height:1.2em;overflow-wrap:anywhere}
+@media(min-width:600px){.try-files,.try-controls,.try-actions{grid-template-columns:1fr 1fr}.flash-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 </style>
 <script src="portfolio-data.js" defer></script>
 </head>
@@ -155,6 +202,10 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 <a class="tile" href="https://g.page/r/CdS-Kds7BbomEAE/review" target="_blank" rel="noopener"><svg class="icon"><use href="#i-star"/></svg><span class="arrow" aria-hidden="true">↗</span><span class="tile-copy"><strong>Lascia una recensione</strong><small>Su Google</small></span></a>
 <button class="tile" id="openCare" type="button"><svg class="icon"><use href="#i-care"/></svg><span class="arrow" aria-hidden="true">+</span><span class="tile-copy"><strong>Cura tatuaggio<br>e piercing</strong><small>Apri le due guide</small></span></button>
 <a class="tile" href="#lavori"><svg class="icon"><use href="#i-instagram"/></svg><span class="arrow" aria-hidden="true">↗</span><span class="tile-copy"><strong>I miei lavori</strong><small>Portfolio · Stili e zone</small></span></a>
+
+<a class="tile experience-tile" href="#flash"><svg class="icon"><use href="#i-pencil"/></svg><span class="arrow" aria-hidden="true">↗</span><span class="tile-copy"><strong>Flash disponibili</strong><small>3 tatuaggi flash · 80 €</small></span></a>
+<a class="tile experience-tile" href="#prova"><svg class="icon"><use href="#i-image"/></svg><span class="arrow" aria-hidden="true">↗</span><span class="tile-copy"><strong>Prova sulla pelle</strong><small>Simula il tuo tatuaggio</small></span></a>
+<a class="tile experience-tile" href="#consensi"><svg class="icon"><use href="#i-pencil"/></svg><span class="arrow" aria-hidden="true">↗</span><span class="tile-copy"><strong>Consensi informati</strong><small>Scarica i moduli PDF</small></span></a>
 </nav>
 <a class="cta" href="https://wa.me/393453480085" target="_blank" rel="noopener"><svg class="icon"><use href="#i-whatsapp"/></svg>Scrivimi su WhatsApp</a>
 <nav class="quick" aria-label="Contatti rapidi">
@@ -210,7 +261,86 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 <footer class="footer">THIS IS FRENK · PORTFOLIO</footer>
 </div>
 </section>
+
+<section id="flashPage" class="feature-section" hidden>
+<header class="portfolio-hero">
+<a class="back" href="#home">← Torna alla scheda</a>
+<h1>FLASH <span>DISPONIBILI</span></h1>
+<p>THIS IS FRENK · Francesco Monteforte</p>
+</header>
+<div class="content">
+<details class="flash-offer" id="flashOffer" open>
+<summary><div><h2>3 TATUAGGI FLASH <span>80 €</span></h2><p>Scegli tre disegni dalle tavole della collezione</p></div><span class="flash-arrow" aria-hidden="true">+</span></summary>
+<div class="offer-inner">
+<p>Apri una tavola, individua il disegno che ti piace e ritaglialo per provarlo sulla pelle. Comunica a Francesco i tre soggetti scelti.</p>
+<div class="flash-grid" id="flashGrid"></div>
+<p class="small-note">Il prezzo di 80 € è complessivo per tre tattoo flash della selezione. Disegni, dimensioni, zone del corpo e disponibilità sono da confermare con Francesco prima di prenotare.</p>
+<a class="cta gold-cta" href="https://wa.me/393453480085?text=Ciao%20Francesco%2C%20vorrei%20informazioni%20sulla%20promo%203%20tatuaggi%20flash%20a%2080%20euro." target="_blank" rel="noopener"><svg class="icon"><use href="#i-whatsapp"/></svg>Richiedi la promo su WhatsApp</a>
+</div>
+</details>
+<a class="cta" href="#prova"><svg class="icon"><use href="#i-image"/></svg>Prova un disegno sulla pelle</a>
+<footer class="footer">THIS IS FRENK · FLASH TATTOO</footer>
+</div>
+</section>
+<section id="tryPage" class="feature-section" hidden>
+<header class="portfolio-hero">
+<a class="back" href="#home">← Torna alla scheda</a>
+<h1>PROVA <span>SULLA PELLE</span></h1>
+<p>Visualizza il tatuaggio prima di scegliere.</p>
+</header>
+<div class="content">
+<div class="try-card">
+<h2>Carica le tue immagini</h2>
+<div class="try-files">
+<label>Foto della zona del corpo<input id="tryPhoto" type="file" accept="image/*"></label>
+<label>Disegno del tatuaggio<input id="tryDesign" type="file" accept="image/*"></label>
+</div>
+<p class="small-note" style="margin-top:10px">Usa una foto ben illuminata e un disegno su fondo bianco o trasparente. Le foto restano sul tuo dispositivo: non vengono inviate né salvate dal sito.</p>
+<p id="tryStatus" role="status" aria-live="polite"></p>
+<div class="try-stage">
+<div id="tryEmpty" class="try-empty"><svg class="icon"><use href="#i-image"/></svg><p>Carica una foto per iniziare.</p></div>
+<canvas id="tryCanvas" hidden aria-label="Anteprima del tatuaggio sulla pelle"></canvas>
+</div>
+<p class="small-note" id="tryHint" hidden>Tocca o trascina il tatuaggio per posizionarlo. Puoi regolarlo anche con i cursori.</p>
+</div>
+<div class="try-card" id="trySettings" hidden>
+<h2>Personalizza l'anteprima</h2>
+<div class="try-controls">
+<label><span class="range-title">Dimensione <output id="tryScaleOut">35%</output></span><input id="tryScale" type="range" min="5" max="120" value="35"></label>
+<label><span class="range-title">Rotazione <output id="tryAngleOut">0°</output></span><input id="tryAngle" type="range" min="-180" max="180" value="0"></label>
+<label><span class="range-title">Intensità <output id="tryOpacityOut">85%</output></span><input id="tryOpacity" type="range" min="10" max="100" value="85"></label>
+<label><span class="range-title">Posizione orizzontale <output id="tryXOut">50%</output></span><input id="tryX" type="range" min="0" max="100" value="50"></label>
+<label><span class="range-title">Posizione verticale <output id="tryYOut">50%</output></span><input id="tryY" type="range" min="0" max="100" value="50"></label>
+</div>
+<label class="try-toggle"><input id="tryBlend" type="checkbox" checked>Incorpora il fondo bianco nella pelle</label>
+<p class="small-note">Simulazione indicativa, non misura reale e non risultato definitivo. Francesco definirà proporzioni e adattamento alla zona del corpo.</p>
+<div class="try-actions">
+<button id="trySave" class="cta gold-cta" type="button" disabled>Salva anteprima</button>
+<button id="tryReset" class="cta try-secondary" type="button">Ripristina posizione</button>
+</div>
+</div>
+<button id="tryClear" type="button" class="cta try-secondary" hidden>Rimuovi le immagini</button>
+<a class="cta" href="#richiesta"><svg class="icon"><use href="#i-pencil"/></svg>Richiedi il tuo tatuaggio</a>
+<footer class="footer">THIS IS FRENK · PROVA SULLA PELLE</footer>
+</div>
+</section>
+<section id="consentPage" class="feature-section" hidden>
+<header class="portfolio-hero"><a class="back" href="#home">← Torna alla scheda</a><h1>CONSENSI <span>INFORMATI</span></h1><p>Documentazione THIS IS FRENK</p></header>
+<div class="content">
+<p class="small-note">Moduli in bozza, da validare prima dell'utilizzo ufficiale. Leggi il modulo appropriato e portalo in studio per il colloquio e la firma. Non inviare dati sanitari tramite il sito.</p>
+<article class="consent-card"><h2>Consenso informato – Tatuaggio</h2><p>Informazioni sulla procedura, sui rischi e dichiarazione del cliente maggiorenne.</p><a class="cta gold-cta" href="consenso-tatuaggio.pdf" target="_blank" rel="noopener">Apri PDF</a></article>
+<article class="consent-card"><h2>Consenso informato – Piercing</h2><p>Informazioni sul piercing, sui rischi e dichiarazione del cliente maggiorenne.</p><a class="cta gold-cta" href="consenso-piercing.pdf" target="_blank" rel="noopener">Apri PDF</a></article>
+<article class="consent-card"><h2>Consenso informato – Minorenni</h2><p>Autorizzazione del genitore o tutore, ove la procedura sia consentita dalle norme applicabili.</p><a class="cta gold-cta" href="consenso-minorenni.pdf" target="_blank" rel="noopener">Apri PDF</a></article>
+<footer class="footer">THIS IS FRENK · DOCUMENTAZIONE</footer></div></section>
 </main>
+<dialog id="flashDialog" class="dialog" aria-labelledby="flashDialogTitle">
+<div class="content" style="padding:18px"><h2 id="flashDialogTitle">Tavola flash</h2><p class="small-note">Trascina un rettangolo intorno a un solo disegno, poi provalo sulla tua foto.</p>
+<div id="cropStage" class="crop-stage"><img id="cropImg" alt="Tavola flash da selezionare" draggable="false"><div id="cropBox" class="crop-box" hidden></div></div>
+<p id="cropStatus" class="small-note" aria-live="polite"></p>
+<div class="crop-controls"><button class="cta gold-cta" id="cropUse" disabled type="button">Prova il disegno</button><button class="cta try-secondary" id="cropReset" type="button">Azzera selezione</button></div>
+<a id="sheetOpen" class="cta" target="_blank" rel="noopener">Apri tavola a grandezza intera</a>
+<button id="cropClose" type="button" class="cta try-secondary">Chiudi</button></div>
+</dialog>
 <dialog class="dialog" id="careDialog" aria-label="Guide alla cura">
 <div class="tabs" role="tablist" aria-label="Tipo di guida">
 <button role="tab" id="tattooTab" aria-controls="tattooCare" aria-selected="true" type="button">Tatuaggio</button>
@@ -286,7 +416,130 @@ $('useWork').addEventListener('click',()=>{
 $('loadMore').addEventListener('click',()=>{limit+=24;render(false)});
 [$('styleFilter'),$('zoneFilter')].forEach(e=>e.addEventListener('change',render));$('query').addEventListener('input',render);
 $('resetFilters').addEventListener('click',()=>{$('query').value='';$('styleFilter').value='';$('zoneFilter').value='';render();});
-function route(){let h=location.hash;let isPortfolio=h==='#lavori';$('home').hidden=isPortfolio;$('portfolio').hidden=!isPortfolio;if(isPortfolio){render();window.scrollTo(0,0)}else if(h==='#richiesta'){$('request').open=true;requestAnimationFrame(()=>$('request').scrollIntoView({block:'start'}))}else window.scrollTo(0,0)}
+function route(){let h=location.hash;let isPortfolio=h==='#lavori',isFlash=h==='#flash',isTry=h==='#prova',isConsent=h==='#consensi';$('home').hidden=isPortfolio||isFlash||isTry||isConsent;$('consentPage').hidden=!isConsent;$('portfolio').hidden=!isPortfolio;$('flashPage').hidden=!isFlash;$('tryPage').hidden=!isTry;if(isPortfolio){render();window.scrollTo(0,0)}else if(h==='#richiesta'){$('request').open=true;requestAnimationFrame(()=>$('request').scrollIntoView({block:'start'}))}else window.scrollTo(0,0)}
+// Catalogo delle tavole flash; i dettagli si concordano direttamente con lo studio.
+const flashCatalog=[{"id": "T01", "title": "Tavola 01", "image": "flash-01.webp"}, {"id": "T02", "title": "Tavola 02", "image": "flash-02.webp"}, {"id": "T03", "title": "Tavola 03", "image": "flash-03.webp"}, {"id": "T04", "title": "Tavola 04", "image": "flash-04.webp"}, {"id": "T05", "title": "Tavola 05", "image": "flash-05.webp"}, {"id": "T06", "title": "Tavola 06", "image": "flash-06.webp"}, {"id": "T07", "title": "Tavola 07", "image": "flash-07.webp"}, {"id": "T08", "title": "Tavola 08", "image": "flash-08.webp"}, {"id": "T09", "title": "Tavola 09", "image": "flash-09.webp"}, {"id": "T10", "title": "Tavola 10", "image": "flash-10.webp"}, {"id": "T11", "title": "Tavola 11", "image": "flash-11.webp"}, {"id": "T12", "title": "Tavola 12", "image": "flash-12.webp"}, {"id": "T13", "title": "Tavola 13", "image": "flash-13.webp"}, {"id": "T14", "title": "Tavola 14", "image": "flash-14.webp"}, {"id": "T15", "title": "Tavola 15", "image": "flash-15.webp"}, {"id": "T16", "title": "Tavola 16", "image": "flash-16.webp"}, {"id": "T17", "title": "Tavola 17", "image": "flash-17.webp"}, {"id": "T18", "title": "Tavola 18", "image": "flash-18.webp"}, {"id": "T19", "title": "Tavola 19", "image": "flash-19.webp"}];
+const promoText='Ciao Francesco, vorrei informazioni sulla promo 3 tatuaggi flash a 80 euro.';
+const waFlash=message=>'https://wa.me/393453480085?text='+encodeURIComponent(message);
+function renderFlash(){
+ const grid=$('flashGrid');grid.replaceChildren();
+ for(const item of flashCatalog){
+   const card=document.createElement('article');card.className='flash-card';
+   const imageLink=document.createElement('a');imageLink.href=item.image;imageLink.target='_blank';imageLink.rel='noopener';imageLink.setAttribute('aria-label','Ingrandisci '+item.title);
+   const img=document.createElement('img');img.src=item.image;img.alt=item.title+' – disegni flash';img.loading='lazy';img.decoding='async';imageLink.append(img);
+   const body=document.createElement('div');body.className='flash-body';
+   const title=document.createElement('strong');title.textContent=item.title;
+   const code=document.createElement('small');code.textContent='Codice: '+item.id;
+   const crop=document.createElement('button');crop.type='button';crop.className='cta gold-cta';crop.textContent='Scegli e prova';crop.addEventListener('click',()=>openSheet(item));
+   const a=document.createElement('a');a.className='cta try-secondary';a.textContent='Chiedi info';a.href=waFlash(promoText+' Mi piacciono i disegni della tavola '+item.id+'.');a.target='_blank';a.rel='noopener';
+   body.append(title,code,crop,a);card.append(imageLink,body);grid.append(card);
+ }
+}
+let cropStart=null,cropSelection=null,cropPointer=null,cropItem=null;
+const cropImg=$('cropImg'),cropBox=$('cropBox');
+function clearCrop(){cropStart=null;cropSelection=null;cropPointer=null;cropBox.hidden=true;$('cropUse').disabled=true;$('cropStatus').textContent='Seleziona un singolo soggetto.'}
+function openSheet(item){cropItem=item;clearCrop();$('flashDialogTitle').textContent=item.title;$('sheetOpen').href=item.image;cropImg.src=item.image;$('flashDialog').showModal()}
+function cropPoint(e){const r=cropImg.getBoundingClientRect();return {x:Math.max(0,Math.min(1,(e.clientX-r.left)/r.width)),y:Math.max(0,Math.min(1,(e.clientY-r.top)/r.height))}}
+function drawCrop(end){
+ if(!cropStart)return;
+ const x=Math.min(cropStart.x,end.x),y=Math.min(cropStart.y,end.y),w=Math.abs(end.x-cropStart.x),h=Math.abs(end.y-cropStart.y);
+ cropSelection={x,y,w,h};cropBox.hidden=false;
+ for(const [key,value] of Object.entries({left:x,top:y,width:w,height:h}))cropBox.style[key]=(value*100)+'%';
+ $('cropUse').disabled=w<.015||h<.015;
+}
+cropImg.addEventListener('pointerdown',e=>{if(!cropImg.naturalWidth||cropPointer!==null)return;clearCrop();cropPointer=e.pointerId;cropImg.setPointerCapture(e.pointerId);cropStart=cropPoint(e);drawCrop(cropStart);e.preventDefault()});
+cropImg.addEventListener('pointermove',e=>{if(e.pointerId===cropPointer)drawCrop(cropPoint(e))});
+cropImg.addEventListener('pointerup',e=>{if(e.pointerId!==cropPointer)return;drawCrop(cropPoint(e));cropPointer=null;$('cropStatus').textContent=$('cropUse').disabled?'Seleziona un rettangolo più grande.':'Disegno selezionato.'});
+cropImg.addEventListener('pointercancel',clearCrop);
+$('cropReset').addEventListener('click',clearCrop);$('cropClose').addEventListener('click',()=>$('flashDialog').close());
+$('cropUse').addEventListener('click',()=>{
+ if(!cropSelection||$('cropUse').disabled)return;
+ const {x,y,w,h}=cropSelection,iw=cropImg.naturalWidth,ih=cropImg.naturalHeight;
+ const out=document.createElement('canvas');out.width=Math.max(1,Math.round(w*iw));out.height=Math.max(1,Math.round(h*ih));
+ try{out.getContext('2d').drawImage(cropImg,x*iw,y*ih,w*iw,h*ih,0,0,out.width,out.height);
+ const data=out.toDataURL('image/png');$('flashDialog').close();location.hash='prova';$('tryDesign').value='';setTryImage('design',data,cropItem.title)}catch(e){$('cropStatus').textContent='Impossibile ritagliare. Apri la tavola e carica il disegno ritagliato manualmente.'}
+});
+renderFlash();
+// Composizione 2D locale: le immagini non vengono trasmesse a un server.
+const canvas=$('tryCanvas'),ctx=canvas.getContext('2d');
+const tryState={photo:null,design:null,photoVersion:0,designVersion:0};
+const tryValues={tryScale:[35,'%'],tryAngle:[0,'°'],tryOpacity:[85,'%'],tryX:[50,'%'],tryY:[50,'%']};
+function setTryStatus(text){$('tryStatus').textContent=text}
+function valTry(id){return Number($(id).value)}
+function updateTryLabels(){for(const [id,entry] of Object.entries(tryValues))$(id+'Out').textContent=$(id).value+entry[1]}
+function redrawTry(){
+ updateTryLabels();
+ const p=tryState.photo,d=tryState.design;
+ $('tryEmpty').hidden=!!p;canvas.hidden=!p;$('tryHint').hidden=!(p&&d);
+ $('trySettings').hidden=!(p&&d);$('trySave').disabled=!(p&&d);$('tryClear').hidden=!(p||d);
+ if(!p||!ctx){canvas.width=1;canvas.height=1;return}
+ const ratio=Math.min(1,1600/Math.max(p.naturalWidth,p.naturalHeight));
+ const width=Math.max(1,Math.round(p.naturalWidth*ratio)),height=Math.max(1,Math.round(p.naturalHeight*ratio));
+ if(canvas.width!==width||canvas.height!==height){canvas.width=width;canvas.height=height}
+ ctx.clearRect(0,0,width,height);ctx.drawImage(p,0,0,width,height);
+ if(!d)return;
+ const longest=Math.min(width,height)*valTry('tryScale')/100;
+ const factor=longest/Math.max(d.naturalWidth,d.naturalHeight);
+ const dw=d.naturalWidth*factor,dh=d.naturalHeight*factor;
+ ctx.save();ctx.translate(width*valTry('tryX')/100,height*valTry('tryY')/100);
+ ctx.rotate(valTry('tryAngle')*Math.PI/180);
+ ctx.globalAlpha=valTry('tryOpacity')/100;
+ ctx.globalCompositeOperation=$('tryBlend').checked?'multiply':'source-over';
+ ctx.drawImage(d,-dw/2,-dh/2,dw,dh);ctx.restore();
+}
+function resetTryPosition(){for(const [id,entry] of Object.entries(tryValues))$(id).value=entry[0];$('tryBlend').checked=true;redrawTry()}
+async function setTryImage(kind,source,label){
+ if(!ctx){setTryStatus('Il browser non supporta la simulazione. Prova con un browser aggiornato.');return}
+ if(!source)return;
+ const versionKey=kind+'Version',request=++tryState[versionKey];
+ const isFile=source instanceof File;
+ if(isFile&&(source.size>25*1024*1024||(source.type&&!source.type.startsWith('image/'))||source.type==='image/svg+xml')){
+   setTryStatus('Seleziona un’immagine JPG, PNG o WebP fino a 25 MB.');return;
+ }
+ const url=isFile?URL.createObjectURL(source):source;
+ const img=new Image();
+ try{
+   setTryStatus('Caricamento immagine…');
+   await new Promise((resolve,reject)=>{img.onload=resolve;img.onerror=reject;img.src=url});
+   if(request!==tryState[versionKey])return;
+   if(!img.naturalWidth||!img.naturalHeight)throw Error('Immagine non valida');
+   tryState[kind]=img;resetTryPosition();
+   setTryStatus(kind==='design'?'Disegno pronto'+(label?' · '+label:'')+'.':'Foto pronta.');
+ }catch(error){if(request===tryState[versionKey])setTryStatus('Impossibile aprire questa immagine. Prova un file JPG, PNG o WebP.')}
+ finally{if(isFile)URL.revokeObjectURL(url)}
+}
+$('tryPhoto').addEventListener('change',e=>setTryImage('photo',e.target.files[0]));
+$('tryDesign').addEventListener('change',e=>setTryImage('design',e.target.files[0]));
+for(const id of Object.keys(tryValues))$(id).addEventListener('input',redrawTry);
+$('tryBlend').addEventListener('change',redrawTry);
+$('tryReset').addEventListener('click',resetTryPosition);
+$('tryClear').addEventListener('click',()=>{
+ tryState.photo=null;tryState.design=null;tryState.photoVersion++;tryState.designVersion++;
+ $('tryPhoto').value='';$('tryDesign').value='';resetTryPosition();setTryStatus('Immagini rimosse.');
+});
+let activePointer=null;
+function moveTry(e){
+ const r=canvas.getBoundingClientRect();if(!r.width||!r.height)return;
+ $('tryX').value=Math.max(0,Math.min(100,(e.clientX-r.left)/r.width*100));
+ $('tryY').value=Math.max(0,Math.min(100,(e.clientY-r.top)/r.height*100));redrawTry();
+}
+canvas.addEventListener('pointerdown',e=>{if(!tryState.photo||!tryState.design||activePointer!==null)return;activePointer=e.pointerId;canvas.setPointerCapture(e.pointerId);moveTry(e)});
+canvas.addEventListener('pointermove',e=>{if(activePointer===e.pointerId)moveTry(e)});
+for(const type of ['pointerup','pointercancel','lostpointercapture'])canvas.addEventListener(type,e=>{if(activePointer===e.pointerId)activePointer=null});
+$('trySave').addEventListener('click',()=>{
+ if(!tryState.photo||!tryState.design)return;
+ try{
+   canvas.toBlob(blob=>{
+     if(!blob){setTryStatus('Impossibile salvare l’immagine.');return}
+     const url=URL.createObjectURL(blob),a=document.createElement('a');
+     a.href=url;a.download='THIS-IS-FRENK-anteprima.png';document.body.appendChild(a);a.click();a.remove();
+     setTimeout(()=>URL.revokeObjectURL(url),2000);
+     setTryStatus('Anteprima pronta per il download.');
+   },'image/png');
+ }catch(error){setTryStatus('Impossibile salvare l’immagine.')}
+});
+redrawTry();
+
 window.addEventListener('hashchange',route);route();
 function showCare(p){const tattoo=p==='tattoo';$('tattooCare').hidden=!tattoo;$('piercingCare').hidden=tattoo;$('tattooTab').setAttribute('aria-selected',String(tattoo));$('piercingTab').setAttribute('aria-selected',String(!tattoo));$('careDialog').scrollTop=0}
 $('openCare').addEventListener('click',()=>{showCare('tattoo');$('careDialog').showModal()});
