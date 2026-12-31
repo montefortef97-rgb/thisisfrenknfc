@@ -290,12 +290,12 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 </header>
 <div class="content">
 <div class="try-card">
-<h2>Carica le tue immagini</h2>
+<h2>Scegli o scatta la foto</h2><button id="openTryCamera" type="button" class="cta gold-cta">Apri fotocamera</button><input id="tryCamera" type="file" accept="image/*" capture="environment" hidden>
 <div class="try-files">
-<label>Foto della zona del corpo<input id="tryPhoto" type="file" accept="image/*"></label>
-<label>Disegno del tatuaggio<input id="tryDesign" type="file" accept="image/*"></label>
+<label>Oppure scegli una foto dalla galleria<input id="tryPhoto" type="file" accept="image/*"></label>
+<label>Disegno personale (facoltativo)<input id="tryDesign" type="file" accept="image/*"></label>
 </div>
-<p class="small-note" style="margin-top:10px">Usa una foto ben illuminata e un disegno su fondo bianco o trasparente. Le foto restano sul tuo dispositivo: non vengono inviate né salvate dal sito.</p>
+<a class="cta try-secondary" href="#flash">Scegli un flash da ritagliare</a><p class="small-note" style="margin-top:10px">Usa una foto ben illuminata e un disegno su fondo bianco o trasparente. Le foto restano sul tuo dispositivo: non vengono inviate né salvate dal sito.</p>
 <p id="tryStatus" role="status" aria-live="polite"></p>
 <div class="try-stage">
 <div id="tryEmpty" class="try-empty"><svg class="icon"><use href="#i-image"/></svg><p>Carica una foto per iniziare.</p></div>
@@ -315,7 +315,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 <label class="try-toggle"><input id="tryBlend" type="checkbox" checked>Incorpora il fondo bianco nella pelle</label>
 <p class="small-note">Simulazione indicativa, non misura reale e non risultato definitivo. Francesco definirà proporzioni e adattamento alla zona del corpo.</p>
 <div class="try-actions">
-<button id="trySave" class="cta gold-cta" type="button" disabled>Salva anteprima</button>
+<button id="tryShare" class="cta gold-cta" type="button" disabled>Condividi anteprima su WhatsApp</button><button id="trySave" class="cta try-secondary" type="button" disabled>Scarica anteprima PNG</button><a id="tryWhatsApp" class="cta try-secondary" href="https://wa.me/393453480085" target="_blank" rel="noopener">Apri chat di Francesco</a><p class="small-note">Scegli WhatsApp e la chat di Francesco dal menu di condivisione. In alternativa, scarica la foto, apri la chat e allegala manualmente.</p>
 <button id="tryReset" class="cta try-secondary" type="button">Ripristina posizione</button>
 </div>
 </div>
@@ -328,16 +328,16 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 <header class="portfolio-hero"><a class="back" href="#home">← Torna alla scheda</a><h1>CONSENSI <span>INFORMATI</span></h1><p>Documentazione THIS IS FRENK</p></header>
 <div class="content">
 <p class="small-note">Moduli in bozza, da validare prima dell'utilizzo ufficiale. Leggi il modulo appropriato e portalo in studio per il colloquio e la firma. Non inviare dati sanitari tramite il sito.</p>
-<article class="consent-card"><h2>Consenso informato – Tatuaggio</h2><p>Informazioni sulla procedura, sui rischi e dichiarazione del cliente maggiorenne.</p><a class="cta gold-cta" href="consenso-tatuaggio.pdf" target="_blank" rel="noopener">Apri PDF</a></article>
-<article class="consent-card"><h2>Consenso informato – Piercing</h2><p>Informazioni sul piercing, sui rischi e dichiarazione del cliente maggiorenne.</p><a class="cta gold-cta" href="consenso-piercing.pdf" target="_blank" rel="noopener">Apri PDF</a></article>
-<article class="consent-card"><h2>Consenso informato – Minorenni</h2><p>Autorizzazione del genitore o tutore, ove la procedura sia consentita dalle norme applicabili.</p><a class="cta gold-cta" href="consenso-minorenni.pdf" target="_blank" rel="noopener">Apri PDF</a></article>
+<article class="consent-card"><h2>Consenso informato – Tatuaggio</h2><p>Informazioni sulla procedura, sui rischi e dichiarazione del cliente maggiorenne.</p><a class="cta gold-cta" href="consenso-tatuaggio.pdf" download="consenso-tatuaggio.pdf">Scarica PDF</a><a class="cta try-secondary" href="consenso-tatuaggio.pdf" target="_blank" rel="noopener">Visualizza PDF</a></article>
+<article class="consent-card"><h2>Consenso informato – Piercing</h2><p>Informazioni sul piercing, sui rischi e dichiarazione del cliente maggiorenne.</p><a class="cta gold-cta" href="consenso-piercing.pdf" download="consenso-piercing.pdf">Scarica PDF</a><a class="cta try-secondary" href="consenso-piercing.pdf" target="_blank" rel="noopener">Visualizza PDF</a></article>
+<article class="consent-card"><h2>Consenso informato – Minorenni</h2><p>Autorizzazione del genitore o tutore, ove la procedura sia consentita dalle norme applicabili.</p><a class="cta gold-cta" href="consenso-minorenni.pdf" download="consenso-minorenni.pdf">Scarica PDF</a><a class="cta try-secondary" href="consenso-minorenni.pdf" target="_blank" rel="noopener">Visualizza PDF</a></article>
 <footer class="footer">THIS IS FRENK · DOCUMENTAZIONE</footer></div></section>
 </main>
 <dialog id="flashDialog" class="dialog" aria-labelledby="flashDialogTitle">
 <div class="content" style="padding:18px"><h2 id="flashDialogTitle">Tavola flash</h2><p class="small-note">Trascina un rettangolo intorno a un solo disegno, poi provalo sulla tua foto.</p>
 <div id="cropStage" class="crop-stage"><img id="cropImg" alt="Tavola flash da selezionare" draggable="false"><div id="cropBox" class="crop-box" hidden></div></div>
 <p id="cropStatus" class="small-note" aria-live="polite"></p>
-<div class="crop-controls"><button class="cta gold-cta" id="cropUse" disabled type="button">Prova il disegno</button><button class="cta try-secondary" id="cropReset" type="button">Azzera selezione</button></div>
+<div class="crop-controls"><button class="cta gold-cta" id="cropUse" disabled type="button">Ritaglia e prova</button><button class="cta gold-cta" id="cropCamera" disabled type="button">Ritaglia e scatta foto</button><button class="cta try-secondary" id="cropReset" type="button">Azzera selezione</button></div>
 <a id="sheetOpen" class="cta" target="_blank" rel="noopener">Apri tavola a grandezza intera</a>
 <button id="cropClose" type="button" class="cta try-secondary">Chiudi</button></div>
 </dialog>
@@ -437,7 +437,7 @@ function renderFlash(){
 }
 let cropStart=null,cropSelection=null,cropPointer=null,cropItem=null;
 const cropImg=$('cropImg'),cropBox=$('cropBox');
-function clearCrop(){cropStart=null;cropSelection=null;cropPointer=null;cropBox.hidden=true;$('cropUse').disabled=true;$('cropStatus').textContent='Seleziona un singolo soggetto.'}
+function clearCrop(){cropStart=null;cropSelection=null;cropPointer=null;cropBox.hidden=true;$('cropUse').disabled=true;$('cropCamera').disabled=true;$('cropStatus').textContent='Seleziona un singolo soggetto.'}
 function openSheet(item){cropItem=item;clearCrop();$('flashDialogTitle').textContent=item.title;$('sheetOpen').href=item.image;cropImg.src=item.image;$('flashDialog').showModal()}
 function cropPoint(e){const r=cropImg.getBoundingClientRect();return {x:Math.max(0,Math.min(1,(e.clientX-r.left)/r.width)),y:Math.max(0,Math.min(1,(e.clientY-r.top)/r.height))}}
 function drawCrop(end){
@@ -445,24 +445,26 @@ function drawCrop(end){
  const x=Math.min(cropStart.x,end.x),y=Math.min(cropStart.y,end.y),w=Math.abs(end.x-cropStart.x),h=Math.abs(end.y-cropStart.y);
  cropSelection={x,y,w,h};cropBox.hidden=false;
  for(const [key,value] of Object.entries({left:x,top:y,width:w,height:h}))cropBox.style[key]=(value*100)+'%';
- $('cropUse').disabled=w<.015||h<.015;
+ $('cropUse').disabled=w<.015||h<.015;$('cropCamera').disabled=$('cropUse').disabled;
 }
 cropImg.addEventListener('pointerdown',e=>{if(!cropImg.naturalWidth||cropPointer!==null)return;clearCrop();cropPointer=e.pointerId;cropImg.setPointerCapture(e.pointerId);cropStart=cropPoint(e);drawCrop(cropStart);e.preventDefault()});
 cropImg.addEventListener('pointermove',e=>{if(e.pointerId===cropPointer)drawCrop(cropPoint(e))});
 cropImg.addEventListener('pointerup',e=>{if(e.pointerId!==cropPointer)return;drawCrop(cropPoint(e));cropPointer=null;$('cropStatus').textContent=$('cropUse').disabled?'Seleziona un rettangolo più grande.':'Disegno selezionato.'});
 cropImg.addEventListener('pointercancel',clearCrop);
 $('cropReset').addEventListener('click',clearCrop);$('cropClose').addEventListener('click',()=>$('flashDialog').close());
-$('cropUse').addEventListener('click',()=>{
+function useSelectedCrop(openCamera){
  if(!cropSelection||$('cropUse').disabled)return;
  const {x,y,w,h}=cropSelection,iw=cropImg.naturalWidth,ih=cropImg.naturalHeight;
  const out=document.createElement('canvas');out.width=Math.max(1,Math.round(w*iw));out.height=Math.max(1,Math.round(h*ih));
  try{out.getContext('2d').drawImage(cropImg,x*iw,y*ih,w*iw,h*ih,0,0,out.width,out.height);
- const data=out.toDataURL('image/png');$('flashDialog').close();location.hash='prova';$('tryDesign').value='';setTryImage('design',data,cropItem.title)}catch(e){$('cropStatus').textContent='Impossibile ritagliare. Apri la tavola e carica il disegno ritagliato manualmente.'}
-});
+ const data=out.toDataURL('image/png');$('flashDialog').close();location.hash='prova';$('tryDesign').value='';setTryImage('design',data,cropItem.title+' ('+cropItem.id+')');if(openCamera){$('tryCamera').value='';$('tryCamera').click()}}catch(e){$('cropStatus').textContent='Impossibile ritagliare. Apri la tavola e carica il disegno ritagliato manualmente.'}
+}
+$('cropUse').addEventListener('click',()=>useSelectedCrop(false));
+$('cropCamera').addEventListener('click',()=>useSelectedCrop(true));
 renderFlash();
 // Composizione 2D locale: le immagini non vengono trasmesse a un server.
 const canvas=$('tryCanvas'),ctx=canvas.getContext('2d');
-const tryState={photo:null,design:null,photoVersion:0,designVersion:0};
+const tryState={photo:null,design:null,designLabel:'',photoVersion:0,designVersion:0};
 const tryValues={tryScale:[35,'%'],tryAngle:[0,'°'],tryOpacity:[85,'%'],tryX:[50,'%'],tryY:[50,'%']};
 function setTryStatus(text){$('tryStatus').textContent=text}
 function valTry(id){return Number($(id).value)}
@@ -471,7 +473,7 @@ function redrawTry(){
  updateTryLabels();
  const p=tryState.photo,d=tryState.design;
  $('tryEmpty').hidden=!!p;canvas.hidden=!p;$('tryHint').hidden=!(p&&d);
- $('trySettings').hidden=!(p&&d);$('trySave').disabled=!(p&&d);$('tryClear').hidden=!(p||d);
+ $('trySettings').hidden=!(p&&d);$('trySave').disabled=!(p&&d);$('tryShare').disabled=!(p&&d);$('tryClear').hidden=!(p||d);
  if(!p||!ctx){canvas.width=1;canvas.height=1;return}
  const ratio=Math.min(1,1600/Math.max(p.naturalWidth,p.naturalHeight));
  const width=Math.max(1,Math.round(p.naturalWidth*ratio)),height=Math.max(1,Math.round(p.naturalHeight*ratio));
@@ -503,11 +505,13 @@ async function setTryImage(kind,source,label){
    await new Promise((resolve,reject)=>{img.onload=resolve;img.onerror=reject;img.src=url});
    if(request!==tryState[versionKey])return;
    if(!img.naturalWidth||!img.naturalHeight)throw Error('Immagine non valida');
-   tryState[kind]=img;resetTryPosition();
+   tryState[kind]=img;if(kind==='design')tryState.designLabel=label||'Disegno personale';updateTryChat();resetTryPosition();
    setTryStatus(kind==='design'?'Disegno pronto'+(label?' · '+label:'')+'.':'Foto pronta.');
  }catch(error){if(request===tryState[versionKey])setTryStatus('Impossibile aprire questa immagine. Prova un file JPG, PNG o WebP.')}
  finally{if(isFile)URL.revokeObjectURL(url)}
 }
+$('openTryCamera').addEventListener('click',()=>{$('tryCamera').value='';$('tryCamera').click()});
+$('tryCamera').addEventListener('change',e=>setTryImage('photo',e.target.files[0]));
 $('tryPhoto').addEventListener('change',e=>setTryImage('photo',e.target.files[0]));
 $('tryDesign').addEventListener('change',e=>setTryImage('design',e.target.files[0]));
 for(const id of Object.keys(tryValues))$(id).addEventListener('input',redrawTry);
@@ -515,7 +519,7 @@ $('tryBlend').addEventListener('change',redrawTry);
 $('tryReset').addEventListener('click',resetTryPosition);
 $('tryClear').addEventListener('click',()=>{
  tryState.photo=null;tryState.design=null;tryState.photoVersion++;tryState.designVersion++;
- $('tryPhoto').value='';$('tryDesign').value='';resetTryPosition();setTryStatus('Immagini rimosse.');
+ $('tryPhoto').value='';$('tryDesign').value='';$('tryCamera').value='';tryState.designLabel='';updateTryChat();resetTryPosition();setTryStatus('Immagini rimosse.');
 });
 let activePointer=null;
 function moveTry(e){
@@ -526,6 +530,18 @@ function moveTry(e){
 canvas.addEventListener('pointerdown',e=>{if(!tryState.photo||!tryState.design||activePointer!==null)return;activePointer=e.pointerId;canvas.setPointerCapture(e.pointerId);moveTry(e)});
 canvas.addEventListener('pointermove',e=>{if(activePointer===e.pointerId)moveTry(e)});
 for(const type of ['pointerup','pointercancel','lostpointercapture'])canvas.addEventListener(type,e=>{if(activePointer===e.pointerId)activePointer=null});
+function tryMessage(){return 'Ciao Francesco, ho provato questo tatuaggio sulla pelle.'+(tryState.designLabel?' Disegno: '+tryState.designLabel+'.':'')+' Ti invio la mia simulazione. Mi dai informazioni?'}
+function updateTryChat(){$('tryWhatsApp').href=waFlash(tryMessage())}
+$('tryShare').addEventListener('click',async()=>{
+ if(!tryState.photo||!tryState.design)return;
+ try{
+   const data=canvas.toDataURL('image/png').split(',')[1],raw=atob(data),bytes=new Uint8Array(raw.length);
+   for(let i=0;i<raw.length;i++)bytes[i]=raw.charCodeAt(i);
+   const file=new File([bytes],'THIS-IS-FRENK-anteprima.png',{type:'image/png'});
+   if(navigator.share&&navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],text:tryMessage()});setTryStatus('Condivisione completata dal dispositivo.');return}
+ }catch(e){if(e.name==='AbortError')return;}
+ $('trySave').click();setTryStatus('Anteprima scaricata. Apri la chat di Francesco e allega il PNG.');
+});
 $('trySave').addEventListener('click',()=>{
  if(!tryState.photo||!tryState.design)return;
  try{
