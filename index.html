@@ -122,7 +122,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 .booking-status{font-size:.77rem;color:#c7c0ad;margin:9px 0 14px;min-height:1.1em}
 .booking-nav{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px}.booking-nav strong{font-size:1.14rem;text-transform:capitalize}.booking-nav button:disabled{opacity:.3}
 .booking-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}.booking-week{text-align:center;font-size:.69rem;color:#b9b5a8;padding:3px 0 6px}.booking-day{min-width:0;aspect-ratio:1/1;min-height:35px;border-radius:9px;border:1px solid #494741;background:#292923;color:#9e9c90;font-size:clamp(.8rem,3.8vw,1.05rem);font-weight:650;display:grid;place-items:center}.booking-day.free{background:#1b3e2d;color:#ddffe9;border-color:#448661}.booking-day.busy{background:#54292b;color:#ffd9dc;border-color:#a04a4e}.booking-day.closed{background:#252526;color:#a6a6aa;border-color:#424244}.booking-day.unknown,.booking-day.past{background:#1f1f1c;color:#777}.booking-day:disabled{cursor:default}.booking-day[aria-pressed=true]{outline:2px solid #f5d389;outline-offset:1px;background:#8b6a36;color:#fff}.booking-day:focus-visible,.booking-nav button:focus-visible,.booking-close:focus-visible{outline:2px solid #f5d389;outline-offset:2px}
-.booking-legend{display:flex;flex-wrap:wrap;gap:8px 13px;font-size:.72rem;color:#e3ddcf;margin:14px 0 16px}.booking-legend span{display:flex;align-items:center;gap:5px}.booking-legend i{display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--swatch);border:1px solid #ffffff44}
+.booking-day.morning_busy{background:linear-gradient(to bottom,#54292b 0 50%,#1b3e2d 50% 100%);color:#fff;border-color:#a08b64}.booking-day.afternoon_busy{background:linear-gradient(to bottom,#1b3e2d 0 50%,#54292b 50% 100%);color:#fff;border-color:#a08b64}.booking-day.holiday{background:#54292b;color:#ffd9dc;border-color:#a04a4e}.booking-day.morning_busy[aria-pressed=true]{background:linear-gradient(to bottom,#54292b 0 50%,#1b3e2d 50% 100%)}.booking-day.afternoon_busy[aria-pressed=true]{background:linear-gradient(to bottom,#1b3e2d 0 50%,#54292b 50% 100%)}.booking-legend .half-swatch{background:linear-gradient(to bottom,#a04a4e 0 50%,#448661 50% 100%)}.booking-legend{display:flex;flex-wrap:wrap;gap:8px 13px;font-size:.72rem;color:#e3ddcf;margin:14px 0 16px}.booking-legend span{display:flex;align-items:center;gap:5px}.booking-legend i{display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--swatch);border:1px solid #ffffff44}
 .booking-selection{padding:14px;border:1px solid #544733;border-radius:14px;background:#201e18}.booking-selection p{margin:0 0 11px;font-size:.9rem;color:#f5da9f}.booking-selection select{width:100%;margin-top:5px}.booking-note{font-size:.74rem;line-height:1.45;color:#bfb9ab;margin:12px 0 0}.booking-selection .cta:disabled{opacity:.42;cursor:not-allowed}.booking-refresh{margin:0 0 10px;padding:5px 0;color:#ebc580;background:transparent;border:0;text-decoration:underline;font-size:.78rem}
 
 </style>
@@ -355,18 +355,18 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 </main>
 <dialog id="bookingDialog" aria-labelledby="bookingTitle">
 <div class="booking-body">
-<div class="booking-top"><div><h2 id="bookingTitle">Prenota il tuo tatuaggio</h2><p>Scegli una giornata disponibile.</p></div><button id="bookingClose" type="button" class="booking-close" aria-label="Chiudi calendario">×</button></div>
+<div class="booking-top"><div><h2 id="bookingTitle">Prenota il tuo tatuaggio</h2><p>Scegli una giornata o una fascia disponibile.</p></div><button id="bookingClose" type="button" class="booking-close" aria-label="Chiudi calendario">×</button></div>
 <p class="booking-status" id="bookingStatus" role="status" aria-live="polite">Caricamento disponibilità…</p>
 <button type="button" id="bookingRefresh" class="booking-refresh">Aggiorna disponibilità</button>
 <div class="booking-nav"><button id="bookingPrev" aria-label="Mese precedente" type="button">‹</button><strong id="bookingMonth" aria-live="polite"></strong><button id="bookingNext" aria-label="Mese successivo" type="button">›</button></div>
 <div class="booking-grid" id="bookingGrid" aria-label="Calendario delle disponibilità"></div>
-<div class="booking-legend" aria-label="Legenda"><span><i style="--swatch:#448661"></i>Libero</span><span><i style="--swatch:#a04a4e"></i>Occupato</span><span><i style="--swatch:#747477"></i>Chiuso</span><span><i style="--swatch:#292923"></i>Non verificato</span></div>
+<div class="booking-legend" aria-label="Legenda"><span><i style="--swatch:#448661"></i>Libero</span><span><i style="--swatch:#a04a4e"></i>Occupato / festivo</span><span><i class="half-swatch"></i>Metà giornata (sopra mattina, sotto pomeriggio)</span><span><i style="--swatch:#747477"></i>Chiuso</span><span><i style="--swatch:#292923"></i>Non verificato</span></div>
 <div class="booking-selection">
-<p id="bookingChoice" aria-live="polite">Seleziona un giorno verde.</p>
+<p id="bookingChoice" aria-live="polite">Seleziona un giorno con una fascia verde.</p>
 <label class="field" for="bookingPeriod">Fascia oraria preferita<select id="bookingPeriod" disabled><option value="Orario da concordare">Indifferente, da concordare</option><option value="Mattina (09:00–13:00)">Mattina · 09:00–13:00</option><option value="Pomeriggio (14:30–18:30)">Pomeriggio · 14:30–18:30</option></select></label>
 <button id="bookingContinue" type="button" class="cta gold-cta" disabled>Prosegui con la richiesta <span aria-hidden="true">↗</span></button>
 </div>
-<p class="booking-note">Aperto lun, mar, mer, ven e sab, 09:00–13:00 e 14:30–18:30. Chiuso gio e dom. È previsto un margine di 30 minuti tra appuntamenti.</p>
+<p class="booking-note">Aperto lun, mar, mer, ven e sab, 09:00–13:00 e 14:30–18:30. Chiuso gio e dom, festività nazionali non prenotabili. È previsto un margine di 30 minuti tra appuntamenti.</p>
 <p class="booking-note">La disponibilità è indicativa. Nessuna prenotazione automatica: Francesco confermerà personalmente giorno, orario e durata su WhatsApp.</p>
 </div></dialog>
 <dialog id="flashDialog" class="dialog" aria-labelledby="flashDialogTitle">
@@ -632,22 +632,34 @@ const limitMonth=()=>monthFor(limitDate());
 function liveData(){const time=Date.parse(availability?.updatedAt);return Number.isFinite(time)&&Date.now()-time<3*60*60*1000&&time<=Date.now()+5*60*1000}
 function localTime(){const parts=new Intl.DateTimeFormat("en-GB",{timeZone:"Europe/Rome",hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).formatToParts(new Date());return Number(parts.find(p=>p.type==="hour").value)*60+Number(parts.find(p=>p.type==="minute").value)}
 function dayState(k){
- const weekday=new Date(k+"T12:00:00Z").getUTCDay();
- if(k<today()||k>limitDate()||(k===today()&&localTime()>=18*60+30))return "past";
+ const weekday=new Date(k+"T12:00:00Z").getUTCDay(),now=today();
+ if(k<now||k>limitDate())return "past";
+ const val=liveData()?availability.days[k]:null;
+ if(val==="holiday")return "holiday";
  if(weekday===0||weekday===4)return "closed";
+ if(k===now&&localTime()>=18*60+30)return "past";
  if(!liveData())return "unknown";
- const val=availability.days[k];return val==="free"||val==="busy"?val:"unknown"
+ if(!["free","busy","closed","morning_busy","afternoon_busy"].includes(val))return "unknown";
+ if(k===now&&localTime()>=13*60){
+   if(val==="free")return "morning_busy";
+   if(val==="afternoon_busy")return "busy";
+ }
+ return val;
 }
+const isSelectable=state=>["free","morning_busy","afternoon_busy"].includes(state);
+const allowedPeriods=state=>state==="free"?[true,true,true]:state==="morning_busy"?[false,false,true]:state==="afternoon_busy"?[false,true,false]:[false,false,false];
 function updateChoice(){
- if(selected&&dayState(selected)!=="free")selected=null;
- const valid=!!selected;
+ let state=selected?dayState(selected):"unknown";
+ if(selected&&!isSelectable(state))selected=null;
+ const valid=!!selected,allowed=valid?allowedPeriods(state):[false,false,false];
  period.disabled=!valid;next.disabled=!valid;
- period.options[1].disabled=selected===today()&&localTime()>=13*60;
- if(period.options[period.selectedIndex]?.disabled)period.selectedIndex=0;
- $("bookingChoice").textContent=valid?"Giorno scelto: "+dateFormat.format(new Date(selected+"T12:00:00Z")):"Seleziona un giorno verde.";
+ for(let i=0;i<period.options.length;i++)period.options[i].disabled=!allowed[i];
+ if(valid&&!allowed[period.selectedIndex])period.selectedIndex=allowed.findIndex(Boolean);
+ $("bookingChoice").textContent=valid?"Giorno scelto: "+dateFormat.format(new Date(selected+"T12:00:00Z"))+(state==="morning_busy"?" • libero solo il pomeriggio":state==="afternoon_busy"?" • libera solo la mattina":""):"Seleziona un giorno con una fascia verde.";
 }
 function draw(){
  if(!view)view=monthFor(today());
+ updateChoice();
  $("bookingMonth").textContent=monthFormat.format(view);
  $("bookingPrev").disabled=view<=monthFor(today());
  $("bookingNext").disabled=view>=limitMonth();
@@ -655,10 +667,10 @@ function draw(){
  for(const w of ["Lun","Mar","Mer","Gio","Ven","Sab","Dom"]){const el=document.createElement("span");el.className="booking-week";el.textContent=w;grid.append(el)}
  const offset=(view.getUTCDay()+6)%7, count=new Date(Date.UTC(view.getUTCFullYear(),view.getUTCMonth()+1,0)).getUTCDate();
  for(let i=0;i<offset;i++){const blank=document.createElement("span");blank.setAttribute("aria-hidden","true");grid.append(blank)}
- const labels={free:"Libero",busy:"Occupato",closed:"Chiuso",past:"Non prenotabile",unknown:"Non verificato"};
+ const labels={free:"Libero mattina e pomeriggio",busy:"Occupato",holiday:"Festività – occupato",morning_busy:"Mattina non disponibile, pomeriggio libero",afternoon_busy:"Mattina libera, pomeriggio occupato",closed:"Chiuso",past:"Non prenotabile",unknown:"Non verificato"};
  for(let day=1;day<=count;day++){
  const k=dateKey(new Date(Date.UTC(view.getUTCFullYear(),view.getUTCMonth(),day,12))),state=dayState(k),button=document.createElement("button");
- button.type="button";button.className="booking-day "+state;button.textContent=day;button.disabled=state!=="free";button.setAttribute("aria-label",dateFormat.format(new Date(k+"T12:00:00Z"))+" — "+labels[state]);button.title=labels[state];button.setAttribute("aria-pressed",String(k===selected));
+ button.type="button";button.className="booking-day "+state;button.textContent=day;button.disabled=!isSelectable(state);button.setAttribute("aria-label",dateFormat.format(new Date(k+"T12:00:00Z"))+" — "+labels[state]);button.title=labels[state];button.setAttribute("aria-pressed",String(k===selected));
  button.addEventListener("click",()=>{selected=k;period.selectedIndex=0;updateChoice();for(const b of grid.querySelectorAll(".booking-day"))b.setAttribute("aria-pressed",String(b===button))});grid.append(button)
  }
  updateChoice();
@@ -668,7 +680,7 @@ async function refresh(){
  try{
  const response=await fetch("./availability.json?v="+Date.now(),{cache:"no-store"});
  if(!response.ok)throw Error("Unavailable");
- const value=await response.json();if(value.version!==1||value.timezone!=="Europe/Rome"||!value.days||typeof value.days!=="object"||Array.isArray(value.days))throw Error("Invalid");
+ const value=await response.json();if(value.version!==2||value.timezone!=="Europe/Rome"||!value.days||typeof value.days!=="object"||Array.isArray(value.days))throw Error("Invalid");
  if(ticket!==requestCounter)return;availability=value;
  status.textContent=liveData()?"Ultimo aggiornamento: "+timestampFormat.format(new Date(value.updatedAt)):"Disponibilità non aggiornata. Contattaci su WhatsApp.";
  }catch(err){if(ticket!==requestCounter)return;availability=null;status.textContent="Disponibilità temporaneamente non verificabile. Contattaci su WhatsApp."}
@@ -681,7 +693,7 @@ setInterval(()=>{if(dialog.open&&!document.hidden)refresh()},60*1000);
 document.addEventListener("visibilitychange",()=>{if(dialog.open&&!document.hidden)refresh()});
 $("bookingPrev").addEventListener("click",()=>{view=addMonths(view,-1);draw()});
 $("bookingNext").addEventListener("click",()=>{view=addMonths(view,1);draw()});
-next.addEventListener("click",()=>{if(!selected||dayState(selected)!=="free"){draw();return}const request=$("request");const field=request.querySelector('[name="when"]');field.value=dateFormat.format(new Date(selected+"T12:00:00Z"))+" • "+period.value;field.dispatchEvent(new Event("input",{bubbles:true}));dialog.close();request.open=true;location.hash="richiesta";request.scrollIntoView({block:"start"});request.querySelector('[name="name"]').focus({preventScroll:true})});
+next.addEventListener("click",()=>{const chosen=selected,chosenPeriod=period.selectedIndex;updateChoice();if(!selected||selected!==chosen||period.selectedIndex!==chosenPeriod||!allowedPeriods(dayState(selected))[chosenPeriod]){draw();return}const request=$("request");const field=request.querySelector('[name="when"]');field.value=dateFormat.format(new Date(selected+"T12:00:00Z"))+" • "+period.value;field.dispatchEvent(new Event("input",{bubbles:true}));dialog.close();request.open=true;location.hash="richiesta";request.scrollIntoView({block:"start"});request.querySelector('[name="name"]').focus({preventScroll:true})});
 })();
 </script>
 </body>
