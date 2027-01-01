@@ -182,6 +182,20 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 .try-secondary{background:transparent;color:var(--gold2);border:1px solid #60533c}
 #tryStatus{margin:9px 0;color:var(--gold2);font-size:.85rem;min-height:1.2em;overflow-wrap:anywhere}
 @media(min-width:600px){.try-files,.try-controls,.try-actions{grid-template-columns:1fr 1fr}.flash-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+/* Recensioni Google: collegamenti ufficiali, nessuna copia dei dati o credenziali. */
+.google-reviews{margin:18px 0 23px;padding:clamp(16px,4vw,25px);border:1px solid #625033;border-radius:20px;background:linear-gradient(145deg,#282219,#1b1b19 70%);scroll-margin-top:16px}
+.google-reviews-heading{display:flex;align-items:center;gap:12px}
+.google-reviews-heading .section-title{margin:0 0 4px;color:var(--gold2);font-size:clamp(1.25rem,5.5vw,1.65rem)}
+.google-reviews-heading p{margin:0;color:var(--muted);font-size:.77rem}
+.google-reviews-icon{flex:0 0 46px;display:grid;place-items:center;width:46px;height:46px;background:#f8df9c16;border:1px solid #b18b484d;border-radius:14px;color:var(--gold2)}
+.google-reviews-icon .icon{width:24px;height:24px}
+.google-reviews-copy{font-size:.9rem;line-height:1.55;color:#e8e2d6;margin:15px 0}
+.google-reviews-actions{display:grid;grid-template-columns:1fr;gap:9px}
+.google-reviews-actions .cta{margin:0;min-height:50px;font-size:.88rem}
+.google-reviews-secondary{background:transparent;color:var(--gold2);border:1px solid #76613c}
+.google-reviews-note{margin:11px 0 0;font-size:.75rem;line-height:1.5;color:var(--muted)}
+.google-reviews a:focus-visible{outline:2px solid var(--gold2);outline-offset:3px}
 </style>
 <script src="portfolio-data.js" defer></script>
 </head>
@@ -219,7 +233,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 <nav class="tiles" aria-label="Servizi">
 <button class="tile booking-tile" id="openBooking" type="button"><span class="booking-glyph"><svg class="icon" aria-hidden="true"><use href="#i-booking"/></svg></span><span class="tile-copy"><strong>Prenota il tuo tatuaggio</strong><small>Consulta i giorni liberi e invia una richiesta</small></span><span class="arrow" aria-hidden="true">↗</span></button>
 <a class="tile featured" href="https://montefortef97-rgb.github.io/thisisfrenk-loyalty/" target="_blank" rel="noopener"><svg class="icon"><use href="#i-card"/></svg><span class="arrow" aria-hidden="true">↗</span><span class="tile-copy"><strong>Tessera punti</strong><small>Apri la tua scheda</small></span></a>
-<a class="tile" href="https://g.page/r/CdS-Kds7BbomEAE/review" target="_blank" rel="noopener"><svg class="icon"><use href="#i-star"/></svg><span class="arrow" aria-hidden="true">↗</span><span class="tile-copy"><strong>Lascia una recensione</strong><small>Su Google</small></span></a>
+<a class="tile" href="#recensioni"><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><span class="arrow" aria-hidden="true">↗</span><span class="tile-copy"><strong>Recensioni Google</strong><small>Leggi tutte o lascia la tua</small></span></a>
 <button class="tile" id="openCare" type="button"><svg class="icon"><use href="#i-care"/></svg><span class="arrow" aria-hidden="true">+</span><span class="tile-copy"><strong>Cura tatuaggio<br>e piercing</strong><small>Apri le due guide</small></span></button>
 <a class="tile" href="#lavori"><svg class="icon"><use href="#i-instagram"/></svg><span class="arrow" aria-hidden="true">↗</span><span class="tile-copy"><strong>I miei lavori</strong><small>Portfolio · Stili e zone</small></span></a>
 
@@ -253,6 +267,18 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 </form>
 </div>
 </details>
+<section class="google-reviews" id="recensioni" aria-labelledby="reviewsTitle">
+  <div class="google-reviews-heading">
+    <span class="google-reviews-icon"><svg class="icon" aria-hidden="true"><use href="#i-google"/></svg></span>
+    <div><h2 class="section-title" id="reviewsTitle">Recensioni Google</h2><p>THIS IS FRENK · Sperone</p></div>
+  </div>
+  <p class="google-reviews-copy">Leggi tutte le recensioni del mio studio, positive e negative, direttamente su Google. L’elenco è quello ufficiale e non viene filtrato dal sito.</p>
+  <div class="google-reviews-actions">
+    <a class="cta gold-cta" href="https://maps.google.com/maps?cid=2790548673747599060" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg>Leggi tutte le recensioni <span aria-hidden="true">↗</span></a>
+    <a class="cta google-reviews-secondary" href="https://search.google.com/local/writereview?placeid=ChIJId3hhIm1OxMR1L4p2zsFuiY" target="_blank" rel="noopener noreferrer">Lascia una recensione <span aria-hidden="true">↗</span></a>
+  </div>
+  <p class="google-reviews-note">Si apre la scheda Google Maps del mio studio, sempre aggiornata da Google. Seleziona “Recensioni” per consultare i commenti.</p>
+</section>
 <section class="studio">
 <h2 class="section-title">In studio a Sperone</h2>
 <p>Francesco Monteforte · THIS IS FRENK</p>
@@ -479,7 +505,7 @@ $('useWork').addEventListener('click',()=>{
 $('loadMore').addEventListener('click',()=>{limit+=24;render(false)});
 $('styleFilter').addEventListener('change',()=>{filterPriority='style';render()});$('zoneFilter').addEventListener('change',()=>{filterPriority='zone';render()});$('query').addEventListener('input',()=>render());
 $('resetFilters').addEventListener('click',()=>{$('query').value='';$('styleFilter').value='';$('zoneFilter').value='';filterPriority='style';render();});
-function route(){let h=location.hash;let isPortfolio=h==='#lavori',isFlash=h==='#flash',isTry=h==='#prova',isConsent=h==='#consensi';$('home').hidden=isPortfolio||isFlash||isTry||isConsent;$('consentPage').hidden=!isConsent;$('portfolio').hidden=!isPortfolio;$('flashPage').hidden=!isFlash;$('tryPage').hidden=!isTry;if(isPortfolio){render();window.scrollTo(0,0)}else if(h==='#richiesta'){$('request').open=true;requestAnimationFrame(()=>$('request').scrollIntoView({block:'start'}))}else window.scrollTo(0,0)}
+function route(){let h=location.hash;let isPortfolio=h==='#lavori',isFlash=h==='#flash',isTry=h==='#prova',isConsent=h==='#consensi';$('home').hidden=isPortfolio||isFlash||isTry||isConsent;$('consentPage').hidden=!isConsent;$('portfolio').hidden=!isPortfolio;$('flashPage').hidden=!isFlash;$('tryPage').hidden=!isTry;if(isPortfolio){render();window.scrollTo(0,0)}else if(h==='#richiesta'){$('request').open=true;requestAnimationFrame(()=>$('request').scrollIntoView({block:'start'}))}else if(h==='#recensioni'){requestAnimationFrame(()=>$('recensioni').scrollIntoView({block:'start'}))}else window.scrollTo(0,0)}
 // Catalogo delle tavole flash; i dettagli si concordano direttamente con lo studio.
 const flashCatalog=[{"id": "T01", "title": "Tavola 01", "image": "flash-01.webp"}, {"id": "T02", "title": "Tavola 02", "image": "flash-02.webp"}, {"id": "T03", "title": "Tavola 03", "image": "flash-03.webp"}, {"id": "T04", "title": "Tavola 04", "image": "flash-04.webp"}, {"id": "T05", "title": "Tavola 05", "image": "flash-05.webp"}, {"id": "T06", "title": "Tavola 06", "image": "flash-06.webp"}, {"id": "T07", "title": "Tavola 07", "image": "flash-07.webp"}, {"id": "T08", "title": "Tavola 08", "image": "flash-08.webp"}, {"id": "T09", "title": "Tavola 09", "image": "flash-09.webp"}, {"id": "T10", "title": "Tavola 10", "image": "flash-10.webp"}, {"id": "T11", "title": "Tavola 11", "image": "flash-11.webp"}, {"id": "T12", "title": "Tavola 12", "image": "flash-12.webp"}, {"id": "T13", "title": "Tavola 13", "image": "flash-13.webp"}, {"id": "T14", "title": "Tavola 14", "image": "flash-14.webp"}, {"id": "T15", "title": "Tavola 15", "image": "flash-15.webp"}, {"id": "T16", "title": "Tavola 16", "image": "flash-16.webp"}, {"id": "T17", "title": "Tavola 17", "image": "flash-17.webp"}, {"id": "T18", "title": "Tavola 18", "image": "flash-18.webp"}, {"id": "T19", "title": "Tavola 19", "image": "flash-19.webp"}];
 const promoText='Ciao Francesco, vorrei informazioni sulla promo 3 tatuaggi flash a 80 euro.';
