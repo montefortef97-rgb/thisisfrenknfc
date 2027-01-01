@@ -411,20 +411,47 @@ const works=Array.isArray(window.TATTOO_WORKS)?window.TATTOO_WORKS.filter(w=>w&&
 const arr=x=>Array.isArray(x)?x.filter(v=>typeof v==='string'):typeof x==='string'?[x]:[];
 const allStyles=[...new Set([...styles,...works.flatMap(w=>arr(w.styles))])],allZones=[...new Set([...zones,...works.flatMap(w=>arr(w.zones))])];
 function fill(select,list,placeholder){select.replaceChildren(new Option(placeholder,''),...list.map(s=>new Option(s,s)))}
-fill($('styleFilter'),allStyles,'Tutti gli stili');fill($('zoneFilter'),allZones,'Tutte le zone');fill($('formStyle'),allStyles,'Scegli lo stile');fill($('formZone'),allZones,'Scegli la zona');
+fill($('formStyle'),allStyles,'Scegli lo stile');fill($('formZone'),allZones,'Scegli la zona');
 const norm=x=>String(x).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim();
 const aliases={'Maori':'māori polinesiano maori','Polinesiano':'maori polinesiano','Black and Grey':'bianco e nero black grey gray bn','Realistico':'realismo realistic','Fine Line':'fineline minimal','Traditional / Old School':'tradizionale oldschool','Anime / Manga / Gaming':'anime manga gaming','Giapponese / Irezumi':'giapponese japanese irezumi','Ornamentale / Mandala':'ornamentale mandala','Spalla':'spalla shoulder','Avambraccio':'avambraccio forearm','Braccio':'braccio arm'};
-let picked=null,limit=24;
+let picked=null,limit=24,filterPriority='style';
 function meta(w){return [...arr(w.styles),...arr(w.zones)].join(' · ')}
 function cardMeta(w){return [arr(w.styles)[0],arr(w.zones).join(' / ')].filter(Boolean).join(' · ')}
+// I filtri del portfolio mostrano solamente categorie realmente presenti nelle foto.
+function portfolioMatches(query){
+ const words=norm(query).split(/\s+/).filter(Boolean);
+ if(!words.length)return works;
+ return works.filter(w=>{
+  const ws=arr(w.styles),wz=arr(w.zones);
+  const terms=norm([w.title,...ws,...wz,...arr(w.tags),...ws.concat(wz).map(x=>aliases[x]||'')].join(' '));
+  return words.every(word=>terms.includes(word));
+ });
+}
+function resolvePortfolioFilters(base,style,zone,priority){
+ const hasStyle=(w,value)=>arr(w.styles).includes(value);
+ const hasZone=(w,value)=>arr(w.zones).includes(value);
+ if(style&&!base.some(w=>hasStyle(w,style)))style='';
+ if(zone&&!base.some(w=>hasZone(w,zone)))zone='';
+ if(style&&zone&&!base.some(w=>hasStyle(w,style)&&hasZone(w,zone))){
+  if(priority==='zone')style='';else zone='';
+ }
+ const styleSet=new Set(base.filter(w=>!zone||hasZone(w,zone)).flatMap(w=>arr(w.styles)));
+ const zoneSet=new Set(base.filter(w=>!style||hasStyle(w,style)).flatMap(w=>arr(w.zones)));
+ return {style,zone,styles:allStyles.filter(v=>styleSet.has(v)),zones:allZones.filter(v=>zoneSet.has(v)),
+ result:base.filter(w=>(!style||hasStyle(w,style))&&(!zone||hasZone(w,zone)))};
+}
+function syncPortfolioSelect(select,list,placeholder,value){
+ fill(select,list,placeholder);
+ select.value=value;
+ select.disabled=list.length===0;
+}
 function render(reset=true){
  if(reset!==false)limit=24;
- const style=$('styleFilter').value,zone=$('zoneFilter').value,words=norm($('query').value).split(/\s+/).filter(Boolean);
- const result=works.filter(w=>{
- const ws=arr(w.styles),wz=arr(w.zones);
- const terms=norm([w.title,...ws,...wz,...arr(w.tags),...ws.concat(wz).map(x=>aliases[x]||'')].join(' '));
- return (!style||ws.includes(style))&&(!zone||wz.includes(zone))&&words.every(word=>terms.includes(word))
- });
+ const styleSelect=$('styleFilter'),zoneSelect=$('zoneFilter');
+ const filters=resolvePortfolioFilters(portfolioMatches($('query').value),styleSelect.value,zoneSelect.value,filterPriority);
+ syncPortfolioSelect(styleSelect,filters.styles,'Tutti gli stili',filters.style);
+ syncPortfolioSelect(zoneSelect,filters.zones,'Tutte le zone',filters.zone);
+ const result=filters.result;
  $('resultCount').textContent=result.length+' '+(result.length===1?'foto':'foto');
  const grid=$('workGrid');grid.replaceChildren();const more=$('loadMore');more.hidden=result.length<=limit;more.textContent='Carica altri '+Math.min(24,Math.max(0,result.length-limit))+' lavori';
  if(!result.length){
@@ -450,8 +477,8 @@ $('useWork').addEventListener('click',()=>{
  f.elements.style.value=arr(picked.styles)[0]||'';f.elements.zone.value=arr(picked.zones)[0]||'';$('preview').hidden=true;$('detailDialog').close();location.hash='richiesta';
 });
 $('loadMore').addEventListener('click',()=>{limit+=24;render(false)});
-[$('styleFilter'),$('zoneFilter')].forEach(e=>e.addEventListener('change',render));$('query').addEventListener('input',render);
-$('resetFilters').addEventListener('click',()=>{$('query').value='';$('styleFilter').value='';$('zoneFilter').value='';render();});
+$('styleFilter').addEventListener('change',()=>{filterPriority='style';render()});$('zoneFilter').addEventListener('change',()=>{filterPriority='zone';render()});$('query').addEventListener('input',()=>render());
+$('resetFilters').addEventListener('click',()=>{$('query').value='';$('styleFilter').value='';$('zoneFilter').value='';filterPriority='style';render();});
 function route(){let h=location.hash;let isPortfolio=h==='#lavori',isFlash=h==='#flash',isTry=h==='#prova',isConsent=h==='#consensi';$('home').hidden=isPortfolio||isFlash||isTry||isConsent;$('consentPage').hidden=!isConsent;$('portfolio').hidden=!isPortfolio;$('flashPage').hidden=!isFlash;$('tryPage').hidden=!isTry;if(isPortfolio){render();window.scrollTo(0,0)}else if(h==='#richiesta'){$('request').open=true;requestAnimationFrame(()=>$('request').scrollIntoView({block:'start'}))}else window.scrollTo(0,0)}
 // Catalogo delle tavole flash; i dettagli si concordano direttamente con lo studio.
 const flashCatalog=[{"id": "T01", "title": "Tavola 01", "image": "flash-01.webp"}, {"id": "T02", "title": "Tavola 02", "image": "flash-02.webp"}, {"id": "T03", "title": "Tavola 03", "image": "flash-03.webp"}, {"id": "T04", "title": "Tavola 04", "image": "flash-04.webp"}, {"id": "T05", "title": "Tavola 05", "image": "flash-05.webp"}, {"id": "T06", "title": "Tavola 06", "image": "flash-06.webp"}, {"id": "T07", "title": "Tavola 07", "image": "flash-07.webp"}, {"id": "T08", "title": "Tavola 08", "image": "flash-08.webp"}, {"id": "T09", "title": "Tavola 09", "image": "flash-09.webp"}, {"id": "T10", "title": "Tavola 10", "image": "flash-10.webp"}, {"id": "T11", "title": "Tavola 11", "image": "flash-11.webp"}, {"id": "T12", "title": "Tavola 12", "image": "flash-12.webp"}, {"id": "T13", "title": "Tavola 13", "image": "flash-13.webp"}, {"id": "T14", "title": "Tavola 14", "image": "flash-14.webp"}, {"id": "T15", "title": "Tavola 15", "image": "flash-15.webp"}, {"id": "T16", "title": "Tavola 16", "image": "flash-16.webp"}, {"id": "T17", "title": "Tavola 17", "image": "flash-17.webp"}, {"id": "T18", "title": "Tavola 18", "image": "flash-18.webp"}, {"id": "T19", "title": "Tavola 19", "image": "flash-19.webp"}];
