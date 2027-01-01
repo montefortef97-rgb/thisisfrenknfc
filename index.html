@@ -627,12 +627,13 @@ const dateKey=d=>d.toISOString().slice(0,10);
 const today=()=>localDate.format(new Date());
 const monthFor=k=>new Date(k.slice(0,7)+"-01T12:00:00Z");
 const addMonths=(d,n)=>new Date(Date.UTC(d.getUTCFullYear(),d.getUTCMonth()+n,1,12));
-const limitMonth=()=>{const t=new Date(today()+"T12:00:00Z");t.setUTCDate(t.getUTCDate()+90);return monthFor(dateKey(t))};
+const limitDate=()=>{const t=new Date(today()+"T12:00:00Z"),y=t.getUTCFullYear()+2,m=t.getUTCMonth(),d=t.getUTCDate(),last=new Date(Date.UTC(y,m+1,0)).getUTCDate();return dateKey(new Date(Date.UTC(y,m,Math.min(d,last),12)))};
+const limitMonth=()=>monthFor(limitDate());
 function liveData(){const time=Date.parse(availability?.updatedAt);return Number.isFinite(time)&&Date.now()-time<3*60*60*1000&&time<=Date.now()+5*60*1000}
 function localTime(){const parts=new Intl.DateTimeFormat("en-GB",{timeZone:"Europe/Rome",hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).formatToParts(new Date());return Number(parts.find(p=>p.type==="hour").value)*60+Number(parts.find(p=>p.type==="minute").value)}
 function dayState(k){
  const weekday=new Date(k+"T12:00:00Z").getUTCDay();
- if(k<today()||(k===today()&&localTime()>=18*60+30))return "past";
+ if(k<today()||k>limitDate()||(k===today()&&localTime()>=18*60+30))return "past";
  if(weekday===0||weekday===4)return "closed";
  if(!liveData())return "unknown";
  const val=availability.days[k];return val==="free"||val==="busy"?val:"unknown"
@@ -663,19 +664,21 @@ function draw(){
  updateChoice();
 }
 async function refresh(){
- const ticket=++requestCounter;availability=null;status.textContent="Aggiornamento disponibilità…";draw();
+ const ticket=++requestCounter;status.textContent="Aggiornamento disponibilità…";if(!availability)draw();
  try{
  const response=await fetch("./availability.json?v="+Date.now(),{cache:"no-store"});
  if(!response.ok)throw Error("Unavailable");
  const value=await response.json();if(value.version!==1||value.timezone!=="Europe/Rome"||!value.days||typeof value.days!=="object"||Array.isArray(value.days))throw Error("Invalid");
  if(ticket!==requestCounter)return;availability=value;
  status.textContent=liveData()?"Ultimo aggiornamento: "+timestampFormat.format(new Date(value.updatedAt)):"Disponibilità non aggiornata. Contattaci su WhatsApp.";
- }catch(err){if(ticket!==requestCounter)return;status.textContent="Disponibilità temporaneamente non verificabile. Contattaci su WhatsApp."}
+ }catch(err){if(ticket!==requestCounter)return;availability=null;status.textContent="Disponibilità temporaneamente non verificabile. Contattaci su WhatsApp."}
  draw();
 }
 $("openBooking").addEventListener("click",()=>{view=monthFor(today());selected=null;dialog.showModal();refresh()});
 $("bookingClose").addEventListener("click",()=>dialog.close());
 $("bookingRefresh").addEventListener("click",refresh);
+setInterval(()=>{if(dialog.open&&!document.hidden)refresh()},60*1000);
+document.addEventListener("visibilitychange",()=>{if(dialog.open&&!document.hidden)refresh()});
 $("bookingPrev").addEventListener("click",()=>{view=addMonths(view,-1);draw()});
 $("bookingNext").addEventListener("click",()=>{view=addMonths(view,1);draw()});
 next.addEventListener("click",()=>{if(!selected||dayState(selected)!=="free"){draw();return}const request=$("request");const field=request.querySelector('[name="when"]');field.value=dateFormat.format(new Date(selected+"T12:00:00Z"))+" • "+period.value;field.dispatchEvent(new Event("input",{bubbles:true}));dialog.close();request.open=true;location.hash="richiesta";request.scrollIntoView({block:"start"});request.querySelector('[name="name"]').focus({preventScroll:true})});
